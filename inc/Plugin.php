@@ -37,7 +37,7 @@ class Plugin
             $externalId = $data['external_id'] ?? '';
             if (!empty($externalId) && $stringHelper->startsWith($externalId, 'membership:')) {
                 list(, $campaignId, $requestId) = explode(':', $externalId);
-                $useCaseBus = $container->get('wolf.use_case_bus');
+                $useCaseBus = $container->get('wolf.use-case.bus');
                 $useCaseBus->execute('wolf-memberships.mark_as_paid_request', [
                     'campaign_id' => $campaignId,
                     'request_id' => $requestId,
@@ -46,7 +46,7 @@ class Plugin
         });
 
         add_action('wolf_memberships_request_approved', function ($data) {
-            $useCaseBus = \Wolf\Core\Plugin::getContainer()->get('wolf.use_case_bus');
+            $useCaseBus = \Wolf\Core\Plugin::getContainer()->get('wolf.use-case.bus');
             $request = $data['request'] ?? null;
             if ($request) {
                 $useCaseBus->execute('wolf-memberships.convert_request_to_subscriptions', [

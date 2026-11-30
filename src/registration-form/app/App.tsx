@@ -317,6 +317,7 @@ export default function App({ campaignId, requestId, token }: { campaignId: stri
 
             {step === 0 && (
                 <ParticipantsStep
+                    campaignId={campaignId}
                     participants={participants}
                     lessons={lessons}
                     selectedParticipantIndex={selectedParticipantIndex}

@@ -4,7 +4,7 @@ return [
     'wolf-memberships.controller.registration' => [
         'class' => \Wolf\Memberships\Controller\RegistrationController::class,
         'arguments' => [
-            '@wolf.use_case_bus'
+            '@wolf.use-case.bus'
         ]
     ],
     

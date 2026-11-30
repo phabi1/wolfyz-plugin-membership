@@ -5,9 +5,11 @@ import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import { __ } from "@wordpress/i18n";
 
-export function UploadField({ file, url, onChange }: {
+export function UploadField({ file, url, type, onChange }: {
     file: string | null,
     url: string,
+    /** Document type: the file is stored as <campaign id>/<type>/<random>-<name> */
+    type?: string,
     onChange: (file: string | null) => void
 }) {
 
@@ -87,7 +89,8 @@ export function UploadField({ file, url, onChange }: {
             method: "POST",
             body: JSON.stringify({
                 file: file.name,
-                mime_type: file.type
+                mime_type: file.type,
+                type,
             }),
             headers: {
                 "Content-Type": "application/json",
