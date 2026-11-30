@@ -98,6 +98,10 @@ class RegistrationController extends AbstractController
         $payload = $request->get_json_params() ?: [];
         $file = $request->get_json_params()['file'] ?? null;
         $mimeType = $payload['mime_type'] ?? null;
+        // Stored as <campaign id>/<type>/<random>-<name> on the files service;
+        // both or neither (a form not rebuilt yet sends no type)
+        $type = is_string($payload['type'] ?? null) ? $payload['type'] : null;
+        $campaignId = $type !== null ? $request->get_param('campaign_id') : null;
 
         if (!$file) {
             return [
@@ -108,7 +112,12 @@ class RegistrationController extends AbstractController
 
         $api = $this->getService('wolf-api.client');
         $response = $api->post('/membership/file/upload', [
-            'body' => json_encode(['file' => $file, 'mime_type' => $mimeType]),
+            'body' => json_encode(array_filter([
+                'file' => $file,
+                'mime_type' => $mimeType,
+                'campaign_id' => $campaignId !== null ? (int) $campaignId : null,
+                'type' => $type,
+            ], fn ($value) => $value !== null)),
             'headers' => [
                 'Content-Type' => 'application/json',
             ],

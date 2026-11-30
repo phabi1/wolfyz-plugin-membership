@@ -29,7 +29,9 @@ export function ParticipantsStep({
   onSelectParticipant,
   onNext,
   canNext,
+  campaignId,
 }: {
+  campaignId: string;
   participants: any[];
   lessons: any[];
   selectedParticipantIndex: number;
@@ -40,7 +42,7 @@ export function ParticipantsStep({
   onNext: () => void;
   canNext: boolean;
 }) {
-  const presignUrl = '/wp-json/wolf-memberships/v1/campaigns/2/upload-file';
+  const presignUrl = `/wp-json/wolf-memberships/v1/campaigns/${campaignId}/upload-file`;
   const selectedParticipant =
     participants[selectedParticipantIndex] || participants[0];
 
@@ -338,6 +340,7 @@ export function ParticipantsStep({
                 </Typography>
                 <UploadField
                   file={selectedParticipant.health_questionnaire}
+                  type="health_questionnaire"
                   url={presignUrl}
                   onChange={(file) =>
                     onChangeParticipant(
@@ -369,6 +372,7 @@ export function ParticipantsStep({
                   </Typography>
                   <UploadField
                     file={selectedParticipant.identity_photo}
+                    type="identity_photo"
                     url={presignUrl}
                     onChange={(file) =>
                       onChangeParticipant(
@@ -390,6 +394,7 @@ export function ParticipantsStep({
                   </Typography>
                   <UploadField
                     file={selectedParticipant.medical_certificate}
+                    type="medical_certificate"
                     url={presignUrl}
                     onChange={(file) =>
                       onChangeParticipant(
