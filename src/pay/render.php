@@ -36,7 +36,7 @@ if ($request->status !== 'approved') {
 
 $campaign = $campaignRepository->findById($request->campaign_id);
 
-$useCaseBus = \Wolf\Core\Plugin::getContainer()->get('wolf.use_case_bus');
+$useCaseBus = \Wolf\Core\Plugin::getContainer()->get('wolf.use-case.bus');
 
 $paymentMethods = array_reduce($campaign->settings->payment_methods ?? [], function ($carry, $item) {
 	if (isset($item->id)) {

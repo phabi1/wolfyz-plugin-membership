@@ -11,7 +11,7 @@ class RegistrationController extends AbstractController
     public function registrationAction(WP_REST_Request $request)
     {
 
-        $useCaseBus = $this->getService('wolf.use_case_bus');
+        $useCaseBus = $this->getService('wolf.use-case.bus');
 
         $res = $useCaseBus->execute('wolf-memberships.get_registration_for_campaign', [
             'campaign_id' => $request->get_param('campaign_id'),
@@ -24,7 +24,7 @@ class RegistrationController extends AbstractController
 
     public function calculateTotalAction(WP_REST_Request $request)
     {
-        $useCaseBus = $this->getService('wolf.use_case_bus');
+        $useCaseBus = $this->getService('wolf.use-case.bus');
         $payload = $request->get_json_params() ?: [];
 
         $participants = $payload['participants'] ?? [];
@@ -57,7 +57,7 @@ class RegistrationController extends AbstractController
             ];
         }
 
-        $useCaseBus = $this->getService('wolf.use_case_bus');
+        $useCaseBus = $this->getService('wolf.use-case.bus');
 
         $requestId = $payload['request_id'] ?? null;
         $token = $payload['token'] ?? null;
