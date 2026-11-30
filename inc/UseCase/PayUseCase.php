@@ -2,214 +2,49 @@
 
 namespace Wolf\Memberships\UseCase;
 
+use GuzzleHttp\Client;
+use GuzzleHttp\Exception\ClientException;
 use Wolf\Core\UseCase\UseCaseInterface;
-use Wolf\Core\UseCase\UseCaseBus;
 
+/**
+ * Payment page of a membership request, through the API (authorized by the
+ * token of the request):
+ *
+ * - without payment_method: ['status', 'payment_methods', 'total_amount', ...]
+ * - with payment_method: starts the payment, ['redirect_url' => ...]
+ *
+ * Errors: ['error' => 'not_found' | 'not_approved' | 'failed'].
+ */
 class PayUseCase implements UseCaseInterface
 {
-    private UseCaseBus $useCaseBus;
-
-    public function __construct(UseCaseBus $useCaseBus)
+    public function __construct(private Client $client)
     {
-        $this->useCaseBus = $useCaseBus;
     }
 
-    public function execute(array $params = [])
+    public function execute(array $params = []): array
     {
-        $paymentMethodId = $params['payment_method'] ?? null;
+        $path = '/membership/campaigns/' . (int) ($params['campaign_id'] ?? 0)
+            . '/requests/' . (int) ($params['request_id'] ?? 0) . '/payment';
+        $token = (string) ($params['token'] ?? '');
 
-        $campaign = $params['campaign'];
-        $request = $params['request'];
-
-        $externalId = 'membership:' . $campaign->id . ':' . $request->id;
-
-        $paymentMethod = null;
-        if (isset($campaign->settings->payment_methods)) {
-            foreach ($campaign->settings->payment_methods as $method) {
-                if ($method->id === $paymentMethodId) {
-                    $paymentMethod = $method;
-                    break;
-                }
-            }
-        }
-
-        if ($paymentMethod === null) {
-            throw new \InvalidArgumentException('Invalid payment method.');
-        }
-
-        switch ($paymentMethod->type) {
-            case 'credit_card':
-                return $this->processCreditCardPayment((int) $params['pay']['total_amount'], $campaign, $request, $externalId);
-            case 'credit_card_x':
-                return $this->processCreditCardXPayment($params['pay'], $paymentMethod->options, $campaign, $request, $externalId);
-            case 'bank_transfer':
-                return $this->processBankTransferPayment((int) $params['pay']['total_amount'], $campaign, $request, $externalId);
-            case 'check':
-                return $this->processCheckPayment((int) $params['pay']['total_amount'], $campaign, $request, $externalId);
-            default:
-                throw new \InvalidArgumentException('Invalid type of payment method.');
-        }
-    }
-
-    /**
-     * Process credit card payment
-     *
-     * @param int $amount
-     * @param \stdClass $campaign
-     * @param \stdClass $request
-     * @param string $externalId
-     * @return array
-     */
-    private function processCreditCardPayment(int $amount, \stdClass $campaign, \stdClass $request, string $externalId)
-    {
-        return $this->useCaseBus->execute('wolf-billing.create_payment', [
-            'amount' => $amount,
-            'currency' => 'EUR',
-            'payment_method' => 'multiplehelloasso',
-            'name' => $this->buildTitle($campaign),
-            'payer' => $this->buildPayer($request),
-            'metadata' => ['external_id' => $externalId],
-            'return_url' => $this->buildResultUrl()
-        ]);
-    }
-
-    /**
-     * Process credit card x payment
-     *
-     * @param array $pay
-     * @param \stdClass $campaign
-     * @param \stdClass $request
-     * @param string $externalId
-     * @return array
-     */
-    private function processCreditCardXPayment(array $pay, \stdClass $options, \stdClass $campaign, \stdClass $request, string $externalId)
-    {
-        $amount = (int) $pay['total_amount'];
-        $periods = $options->periods ?? [];
-        $nbPeriods = count($periods);
-
-        $fees = 0;
-        $amount = 0;
-        foreach ($pay['items'] as $item) {
-            if ($item['type'] === 'fee') {
-                $fees += (int) $item['amount'];
+        try {
+            if (empty($params['payment_method'])) {
+                $res = $this->client->get($path, ['query' => ['token' => $token]]);
             } else {
-                $amount += (int) $item['amount'];
+                $res = $this->client->post($path, ['json' => [
+                    'token' => $token,
+                    'payment_method' => (string) $params['payment_method'],
+                    'return_url' => (string) ($params['return_url'] ?? ''),
+                ]]);
             }
+        } catch (ClientException $e) {
+            return ['error' => match ($e->getResponse()->getStatusCode()) {
+                404 => 'not_found',
+                409 => 'not_approved',
+                default => 'failed',
+            }];
         }
 
-        $baseAmount = floor($amount / $nbPeriods);
-
-        $terms = [];
-        $terms[] = [
-            'amount' => $baseAmount + $fees,
-            'date' => time(),
-        ];
-        $amount -= $baseAmount;
-
-        // Remove the first period as it has already been accounted for in the initial term
-        array_shift($periods);
-
-        foreach ($periods as $period) {
-            $terms[] = [
-                'amount' => $baseAmount,
-                'date' => strtotime($period),
-            ];
-            $amount -= $baseAmount;
-        }
-
-        // Regularize the last term to account for any rounding differences
-        if ($amount > 0) {
-            $terms[count($terms) - 1]['amount'] += $amount;
-        }
-
-        return $this->useCaseBus->execute('wolf-billing.create_payment', [
-            'amount' => $pay['total_amount'],
-            'currency' => 'EUR',
-            'payment_method' => 'multiplehelloasso',
-            'name' => $this->buildTitle($campaign),
-            'payer' => $this->buildPayer($request),
-            'items' => $terms,
-            'metadata' => ['external_id' => $externalId],
-            'return_url' => $this->buildResultUrl()
-        ]);
-    }
-
-    /**
-     * Process bank transfer payment
-     *
-     * @param int $amount
-     * @param \stdClass $campaign
-     * @param \stdClass $request
-     * @param string $externalId
-     * @return array
-     */
-    private function processBankTransferPayment(int $amount, \stdClass $campaign, \stdClass $request, string $externalId)
-    {
-        return $this->useCaseBus->execute('wolf-billing.create_payment', [
-            'amount' => $amount,
-            'currency' => 'EUR',
-            'payment_method' => 'bank_transfer',
-            'name' => $this->buildTitle($campaign),
-            'payer' => $this->buildPayer($request),
-            'metadata' => ['external_id' => $externalId],
-            'return_url' => $this->buildResultUrl()
-        ]);
-    }
-
-    /**
-     * Process check payment
-     *
-     * @param int $amount
-     * @param \stdClass $campaign
-     * @param \stdClass $request
-     * @param string $externalId
-     * @return array
-     */
-    private function processCheckPayment(int $amount, \stdClass $campaign, \stdClass $request, string $externalId)
-    {
-        return $this->useCaseBus->execute('wolf-billing.create_payment', [
-            'amount' => $amount,
-            'currency' => 'EUR',
-            'payment_method' => 'check',
-            'name' => $this->buildTitle($campaign),
-            'payer' => $this->buildPayer($request),
-            'metadata' => ['external_id' => $externalId],
-            'return_url' => $this->buildResultUrl()
-        ]);
-    }
-
-    /**
-     * Build payer
-     * @param \stdClass $request
-     * @return array{email: mixed, first_name: mixed, last_name: mixed}
-     */
-    private function buildPayer(\stdClass $request): array
-    {
-        return [
-            'first_name' => $request->firstname,
-            'last_name' => $request->lastname,
-            'email' => $request->email
-        ];
-    }
-
-    /**
-     * Build title for the payment
-     * @param \stdClass $campaign
-     * @return string
-     */
-    private function buildTitle(\stdClass $campaign): string
-    {
-        return 'Inscription à la campagne "' . $campaign->title . '"';
-    }
-
-    /**
-     * Build the result URL for the payment
-     * @return string Return URL for the payment result
-     */
-    private function buildResultUrl(): string
-    {
-        $pageId = (int) get_option('wolf_membership_result_page', 0);
-        return get_permalink($pageId);
+        return json_decode($res->getBody()->getContents(), true) ?: ['error' => 'failed'];
     }
 }

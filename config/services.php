@@ -45,6 +45,18 @@ return [
             ]
         ]
     ],
+    'wolf-memberships.use_case.pay' => [
+        'class' => \Wolf\Memberships\UseCase\PayUseCase::class,
+        'arguments' => [
+            '@wolf-api.client',
+        ],
+        'tags' => [
+            [
+                'name' => 'use_case',
+                'value' => 'wolf-memberships.pay'
+            ]
+        ]
+    ],
     'wolf-memberships.use_case.calculate_registration_total' => [
         'class' => \Wolf\Memberships\UseCase\CalculateRegistrationTotalUseCase::class,
         'arguments' => [

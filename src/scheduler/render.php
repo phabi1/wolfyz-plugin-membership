@@ -24,16 +24,39 @@ $labels = [
 	7 => 'Dimanche',
 ];
 
-$lessonRepository = $container->get('wolf.entity.manager')->getRepository('wolf-memberships.lesson');
+// Lessons of the campaign, from the API (campaign 1 unless the block says
+// otherwise); nothing shown when the API fails
+$campaignId = (int) ($attributes['campaignId'] ?? 1);
+try {
+	$registration = $container->get('wolf.use-case.bus')->execute('wolf-memberships.get_registration_for_campaign', [
+		'campaign_id' => $campaignId,
+	]);
+	$lessons = $registration['lessons'] ?? [];
+} catch (\Throwable $e) {
+	error_log('[wolf-membership] Scheduler: ' . $e->getMessage());
+	$lessons = [];
+}
 
-$lessons = $lessonRepository->find(['campaign_id' => ['eq' => 1]]);
+// Times: datetime strings from the API (timestamps in former data)
+$time = static function ($value): string {
+	if (is_numeric($value)) {
+		return date('H:i', (int) $value);
+	}
+	$timestamp = is_string($value) ? strtotime($value) : false;
+
+	return $timestamp === false ? '' : date('H:i', $timestamp);
+};
 
 $days = [];
 foreach ($lessons as $lesson) {
-	$days[$lesson->day][] = [
-		'title' => $lesson->title,
-		'lesson_start' => date('H:i', $lesson->lesson_start),
-		'lesson_end' => date('H:i', $lesson->lesson_end),
+	$lesson = (array) $lesson;
+	if (!isset($lesson['day'], $labels[(int) $lesson['day']])) {
+		continue;
+	}
+	$days[(int) $lesson['day']][] = [
+		'title' => esc_html($lesson['title'] ?? ''),
+		'lesson_start' => $time($lesson['lesson_start'] ?? null),
+		'lesson_end' => $time($lesson['lesson_end'] ?? null),
 	];
 }
 

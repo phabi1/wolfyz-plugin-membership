@@ -86,3 +86,23 @@ jobs:
             --exclude='package*.json' \
             --exclude='composer.lock' \
             ./ "$user@$server:$dir/"
+
+      # The core plugin caches the services and entities of every Wolf plugin
+      # in wolf/cache/*.php and only rebuilds them when missing: clear them,
+      # or the server keeps running with the former definitions
+      - name: Clear the Wolf cache
+        env:
+          SSH_SERVER: ${{ secrets.SSH_SERVER }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
+        run: |
+          trim() { printf '%s' "$1" | tr -d '\r\n' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//'; }
+          user="$(trim "$SSH_USER")"; server="$(trim "$SSH_SERVER")"; dir="$(trim "$FTP_SERVER_DIR")"
+          dir="${dir%/}"
+          cache="$(dirname "$dir")/wolf/cache"
+          result="$(ssh "$user@$server" "if [ -d '$cache' ]; then rm -f '$cache/'*.php && echo cleared; else echo missing; fi")"
+          if [ "$result" = "cleared" ]; then
+            echo "Wolf cache cleared"
+          else
+            echo "::warning::No Wolf cache directory on the server ($cache): clear it by hand"
+          fi
