@@ -28,6 +28,9 @@ class Plugin
         $api = new Api();
         $api->setup();
 
+        // "Adhésions" section of the profile page (wolf-profile plugin)
+        (new Profile\MembershipsSection())->register();
+
         //$this->registerTextDomain();
         $this->registerBlocks();
 
