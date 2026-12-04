@@ -3,10 +3,7 @@
 namespace Wolf\Memberships\UseCase;
 
 use GuzzleHttp\Client;
-use Wolf\Core\Entity\EntityRepositoryInterface;
 use Wolf\Core\UseCase\UseCaseInterface;
-use Wolf\Core\Entity\EntityManager;
-use Wolf\Memberships\Entity\Repository\SessionEntityRepositoryInterface;
 
 class GetRegistrationUseCase implements UseCaseInterface
 {
