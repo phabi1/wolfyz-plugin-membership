@@ -210,6 +210,14 @@ export default function App({ campaignId, requestId, token }: { campaignId: stri
                             participant.medical_certificate
                             ? participant.medical_certificate
                             : null,
+                    medical_certificate_date:
+                        participant.license_type === "competition"
+                            ? participant.medical_certificate_date || null
+                            : null,
+                    doctor:
+                        participant.license_type === "competition"
+                            ? (participant.doctor || "").trim() || null
+                            : null,
                     comment: participant.comment,
                     pass_sport_code: (participant.pass_sport_code || "").trim(),
                 })),

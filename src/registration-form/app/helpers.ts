@@ -59,7 +59,9 @@ export function isValidParticipant(participant: Participant): boolean {
       basicInfo &&
       minorInfo &&
       !!participant.identity_photo &&
-      !!participant.medical_certificate
+      !!participant.medical_certificate &&
+      !!participant.medical_certificate_date &&
+      !!participant.doctor?.trim()
     );
   }
 

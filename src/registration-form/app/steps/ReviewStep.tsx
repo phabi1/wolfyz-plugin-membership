@@ -102,6 +102,14 @@ export function ReviewStep({
                         __("File not added", TEXT_DOMAIN)
                       )}
                     </DetailItem>
+                    <DetailItem label={__("Medical certificate date", TEXT_DOMAIN)}>
+                      {participant.medical_certificate_date
+                        ? participant.medical_certificate_date.split("-").reverse().join("/")
+                        : notProvided()}
+                    </DetailItem>
+                    <DetailItem label={__("Doctor's name", TEXT_DOMAIN)}>
+                      {participant.doctor || notProvided()}
+                    </DetailItem>
                   </>
                 )}
                 {participant.pass_sport_code && (

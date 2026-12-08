@@ -16,6 +16,10 @@ export type Participant = {
     health_questionnaire: string | null;
     identity_photo: string | null;
     medical_certificate: string | null;
+    /** Date written on the medical certificate (YYYY-MM-DD), competition license. */
+    medical_certificate_date: string;
+    /** Doctor who signed the medical certificate, competition license. */
+    doctor: string;
     tutor1: Tutor;
     tutor2: Tutor;
     agree_photo: boolean;
@@ -39,6 +43,8 @@ export function emptyParticipant(): Participant {
         health_questionnaire: null,
         identity_photo: null,
         medical_certificate: null,
+        medical_certificate_date: "",
+        doctor: "",
         tutor1: emptyTutor(),
         tutor2: emptyTutor(),
         comment: "",
