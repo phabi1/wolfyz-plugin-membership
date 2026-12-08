@@ -517,3 +517,27 @@ msgstr "J'autorise mon enfant à partir seul à la fin du cours."
 #: src/registration-form/app/steps/ParticipantsStep.tsx
 msgid "I consent to being photographed during the classes."
 msgstr "J'accepte d'être photographié(e) pendant les cours."
+
+#: src/registration-form/view.js
+msgid "Registrations are not open at the moment."
+msgstr "Les inscriptions ne sont pas ouvertes pour le moment."
+
+#: src/registration-form/edit.js
+msgid "Campaign"
+msgstr "Campagne"
+
+#: src/registration-form/edit.js
+msgid "Campaign ID"
+msgstr "ID de la campagne"
+
+#: src/registration-form/edit.js
+msgid ""
+"Campaign whose registration form is shown. A campaign_id in the link takes "
+"precedence."
+msgstr ""
+"Campagne dont le formulaire d'inscription est affiché. Un campaign_id dans "
+"le lien est prioritaire."
+
+#: src/registration-form/edit.js
+msgid "No campaign chosen"
+msgstr "Aucune campagne choisie"
