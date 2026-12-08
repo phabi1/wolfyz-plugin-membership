@@ -549,3 +549,17 @@ msgstr "Chargement..."
 #: src/registration-form/app/form/field/Upload.tsx
 msgid "The file could not be uploaded."
 msgstr "Le fichier n'a pas pu être envoyé."
+
+#: src/registration-form/app/steps/ParticipantsStep.tsx
+#: src/registration-form/app/steps/ReviewStep.tsx
+msgid "Medical certificate date"
+msgstr "Date du certificat médical"
+
+#: src/registration-form/app/steps/ParticipantsStep.tsx
+msgid "The certificate must be less than one year old."
+msgstr "Le certificat doit dater de moins d'un an."
+
+#: src/registration-form/app/steps/ParticipantsStep.tsx
+#: src/registration-form/app/steps/ReviewStep.tsx
+msgid "Doctor's name"
+msgstr "Nom du médecin"

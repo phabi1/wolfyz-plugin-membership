@@ -217,6 +217,22 @@ export function ParticipantsStep({
                     onChange={(file) => change("medical_certificate", file)}
                   />
                 </div>
+                <div className="wm-grid">
+                  <TextField
+                    label={__("Medical certificate date", TEXT_DOMAIN)}
+                    type="date"
+                    required
+                    value={participant.medical_certificate_date}
+                    onChange={(value) => change("medical_certificate_date", value)}
+                    hint={__("The certificate must be less than one year old.", TEXT_DOMAIN)}
+                  />
+                  <TextField
+                    label={__("Doctor's name", TEXT_DOMAIN)}
+                    required
+                    value={participant.doctor}
+                    onChange={(value) => change("doctor", value)}
+                  />
+                </div>
               </>
             )}
           </section>
