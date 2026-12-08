@@ -72,7 +72,7 @@ export default function App({ campaignId, requestId, token }: { campaignId: stri
             })),
             discount: registration.discount || 0,
         }).then((data) => {
-            setTotalToPay(data.total || 0);
+            setTotalToPay(data.total_amount || 0);
         }).catch((err) => {
             setError(err.message || __("An error occurred.", TEXT_DOMAIN));
         });
@@ -216,6 +216,7 @@ export default function App({ campaignId, requestId, token }: { campaignId: stri
                             ? participant.medical_certificate
                             : null,
                     comment: participant.comment,
+                    pass_sport_code: (participant.pass_sport_code || "").trim(),
                 })),
             };
 

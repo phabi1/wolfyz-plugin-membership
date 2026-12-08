@@ -333,6 +333,37 @@ export function ParticipantsStep({
               </Box>
             </Box>
 
+            <Box sx={{ mt: 3 }}>
+              <Typography variant="h6" gutterBottom>
+                {__("Pass'Sport", TEXT_DOMAIN)}
+              </Typography>
+              <TextField
+                label={__("Pass'Sport code (optional)", TEXT_DOMAIN)}
+                value={selectedParticipant.pass_sport_code || ""}
+                onChange={(event) =>
+                  onChangeParticipant(
+                    selectedParticipantIndex,
+                    "pass_sport_code",
+                    event.target.value,
+                  )
+                }
+                helperText={__(
+                  "If this person is entitled to the Pass'Sport, enter their code: its amount will be deducted from the price once checked by the club.",
+                  TEXT_DOMAIN,
+                )}
+                fullWidth
+              />
+              <Typography variant="caption" component="div" sx={{ mt: 0.5 }}>
+                <a
+                  href="https://www.pass.sports.gouv.fr/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {__("Am I entitled to the Pass'Sport?", TEXT_DOMAIN)}
+                </a>
+              </Typography>
+            </Box>
+
             {selectedParticipant.license_type === "hobby" && (
               <Box sx={{ mt: 2 }}>
                 <Typography variant="body2" sx={{ mb: 1 }}>

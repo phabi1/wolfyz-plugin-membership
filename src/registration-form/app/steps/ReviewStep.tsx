@@ -93,6 +93,12 @@ export function ReviewStep({
                   ? __("Hobby", TEXT_DOMAIN)
                   : __("Competition", TEXT_DOMAIN)}
               </PropValue>
+              {participant.pass_sport_code && (
+                <PropValue label={__("Pass'Sport", TEXT_DOMAIN)}>
+                  {participant.pass_sport_code}{" "}
+                  ({__("deducted once checked by the club", TEXT_DOMAIN)})
+                </PropValue>
+              )}
               <PropValue label={__("Lesson", TEXT_DOMAIN)}>
                 {lesson ? (
                   <Lesson lesson={lesson} />
