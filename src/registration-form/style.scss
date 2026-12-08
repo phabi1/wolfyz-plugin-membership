@@ -1,22 +1,351 @@
+/**
+ * Same design as the event registration form (wolf-events/src/registration-form/style.scss):
+ * same variables, markup and classes, scoped to this block so that both forms can live on one page.
+ */
 .wp-block-wolf-membership-registration-form {
-  background: #f8fafc;
-  border: 1px solid #dfe7f1;
-  border-radius: 16px;
-  padding: 24px;
-  color: #1f2937;
-  box-sizing: border-box;
+	--we-bg: #ffffff;
+	--we-surface: #ffffff;
+	--we-border: #d8e4d8;
+	--we-muted: #5a6a5a;
+	--we-accent: #6c1414;
+	--we-accent-strong: #540f0f;
+	--we-accent-soft: #e4f4ea;
+	--we-danger: #9f1d1d;
 
-  .MuiStepLabel-label {
-    font-weight: 600;
-  }
+	background: var(--we-bg);
+	border: 1px solid var(--we-border);
+	padding: 1.5rem;
+	box-sizing: border-box;
 
-  .MuiCard-root {
-    background: #fff;
-    border-radius: 12px;
-  }
+	*,
+	*::before,
+	*::after {
+		box-sizing: inherit;
+	}
 
-  .MuiButton-root {
-    text-transform: none;
-    border-radius: 10px;
-  }
+	h3 {
+		margin-top: 0;
+	}
+
+	h4 {
+		margin: 1.25rem 0 0.75rem;
+	}
+
+	.stepper {
+		.stepper-header {
+			list-style: none;
+			padding: 0;
+			margin: 1.25rem 0;
+			display: grid;
+			gap: 0.75rem;
+			grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+
+			.stepper-step {
+				display: flex;
+				align-items: center;
+				gap: 0.7rem;
+				padding: 0.7rem 0.8rem;
+				background: rgba(255, 255, 255, 0.62);
+				border: 1px solid var(--we-accent);
+
+				&.is-clickable {
+					cursor: pointer;
+				}
+
+				.stepper-step-index {
+					display: inline-flex;
+					align-items: center;
+					justify-content: center;
+					width: 1.8rem;
+					height: 1.8rem;
+					background: var(--we-accent);
+					color: var(--we-accent-soft);
+					font-size: 0.85rem;
+					font-weight: 700;
+				}
+
+				.stepper-step-label {
+					font-size: 0.95rem;
+					font-weight: 600;
+				}
+			}
+		}
+	}
+
+	.stepper-content {
+		margin: 1.25rem 0;
+	}
+
+	.stepper-actions {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 0.8rem;
+		margin-top: 1rem;
+		flex-wrap: wrap;
+	}
+
+	.wp-element-button.is-secondary {
+		background: #fff;
+		color: var(--we-accent-strong);
+		border: 1px solid var(--we-accent);
+	}
+
+	.wp-element-button:disabled {
+		opacity: 0.5;
+		cursor: not-allowed;
+	}
+
+	.field-wrapper {
+		margin-bottom: 1rem;
+
+		.field-label {
+			display: block;
+			font-size: 0.86rem;
+			font-weight: 600;
+			color: #2f3d2f;
+			margin-bottom: 0.35rem;
+
+			.required {
+				color: var(--we-danger);
+				margin-left: 0.25rem;
+			}
+		}
+
+		.field-checkbox {
+			font-weight: 400;
+			font-size: 0.95rem;
+		}
+
+		.field-hint {
+			font-size: 0.82rem;
+			color: var(--we-muted);
+			margin-top: 0.25rem;
+		}
+
+		.field-error {
+			font-size: 0.82rem;
+			color: var(--we-danger);
+			margin-top: 0.25rem;
+		}
+	}
+
+	.text-field {
+		width: 100%;
+		border: 1px solid #b8c8b8;
+		padding: 0.62rem 0.72rem;
+		font-size: 0.95rem;
+		background: #fff;
+		color: inherit;
+		font-family: inherit;
+	}
+
+	.custom-upload {
+		border: 1px dashed #cdcdcd;
+		background: #f7faf7;
+		padding: 0.75rem;
+
+		.custom-upload-input {
+			display: none;
+		}
+
+		.custom-upload-actions {
+			display: flex;
+			align-items: center;
+			gap: 0.75rem;
+			flex-wrap: wrap;
+		}
+
+		.custom-upload-button,
+		.custom-upload-link {
+			appearance: none;
+			border: 1px solid var(--we-accent);
+			background: #fff;
+			color: var(--we-accent-strong);
+			padding: 0.4rem 0.65rem;
+			font-size: 0.86rem;
+			cursor: pointer;
+		}
+
+		.custom-upload-button:disabled,
+		.custom-upload-link:disabled,
+		.custom-upload-button[aria-disabled="true"] {
+			opacity: 0.6;
+			cursor: not-allowed;
+		}
+
+		.custom-upload-filename {
+			margin: 0.6rem 0 0;
+			font-size: 0.85rem;
+			color: var(--we-muted);
+		}
+	}
+
+	.address-field {
+		width: 100%;
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+
+		.address-field-row {
+			display: flex;
+			gap: 0.5rem;
+
+			@media (max-width: 600px) {
+				flex-direction: column;
+			}
+		}
+	}
+
+	.ui-details {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 1rem;
+
+		&.columns-2 {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		@media (max-width: 600px) {
+			grid-template-columns: 1fr !important;
+		}
+
+		.ui-detail-item-label {
+			font-size: 0.86rem;
+			font-weight: 600;
+			color: #2f3d2f;
+			margin-bottom: 0.25rem;
+		}
+
+		.ui-detail-item-value {
+			font-size: 0.95rem;
+		}
+	}
+
+	.ui-card {
+		border: 1px solid var(--we-border);
+		background: var(--we-surface);
+		padding: 1rem;
+		margin-bottom: 1rem;
+	}
+
+	.participant-card {
+		.participant-card-header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 0.5rem;
+
+			> * {
+				margin: 0;
+			}
+		}
+	}
+
+	.we-registration-summary-total {
+		border: 1px solid var(--we-border);
+		padding: 1rem;
+		margin-bottom: 1rem;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	/* Specific to the membership form */
+
+	.wm-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		column-gap: 1rem;
+
+		@media (max-width: 600px) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.wm-section {
+		margin-top: 1.25rem;
+	}
+
+	.wm-fieldset {
+		border: 1px solid var(--we-border);
+		padding: 0.75rem 1rem 0;
+		margin: 0 0 1rem;
+
+		legend {
+			font-size: 0.86rem;
+			font-weight: 600;
+			padding: 0 0.35rem;
+		}
+	}
+
+	.wm-participant-tabs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-bottom: 1rem;
+	}
+
+	.wm-participant-tab {
+		appearance: none;
+		border: 1px solid var(--we-accent);
+		background: #fff;
+		color: var(--we-accent-strong);
+		padding: 0.45rem 0.8rem;
+		font-size: 0.9rem;
+		font-family: inherit;
+		cursor: pointer;
+
+		&.is-active {
+			background: var(--we-accent);
+			color: #fff;
+		}
+	}
+
+	.wm-link-button {
+		appearance: none;
+		border: 0;
+		background: none;
+		padding: 0;
+		color: var(--we-danger);
+		font-size: 0.86rem;
+		font-family: inherit;
+		text-decoration: underline;
+		cursor: pointer;
+	}
+
+	.wm-lesson {
+		display: flex;
+		flex-direction: column;
+
+		.wm-lesson-meta {
+			font-size: 0.82rem;
+			color: var(--we-muted);
+		}
+	}
+
+	.wm-alert {
+		border: 1px solid var(--we-border);
+		border-left-width: 4px;
+		padding: 0.75rem 1rem;
+		margin-bottom: 1rem;
+		background: #fff;
+
+		> :last-child {
+			margin-bottom: 0;
+		}
+
+		&.is-error {
+			border-color: var(--we-danger);
+			color: var(--we-danger);
+		}
+
+		&.is-success {
+			border-color: #2e7d32;
+		}
+
+		&.is-info {
+			border-left-color: var(--we-accent);
+		}
+	}
 }

@@ -26,7 +26,8 @@ export function formatTime(time: number | null): string {
   if (!time) {
     return "";
   }
-  const date = new Date(time);
+  // The API sends Unix timestamps in seconds.
+  const date = new Date(time < 1e12 ? time * 1000 : time);
   const hours = date.getHours().toString().padStart(2, "0");
   const minutes = date.getMinutes().toString().padStart(2, "0");
   return `${hours}:${minutes}`;

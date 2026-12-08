@@ -1,8 +1,5 @@
 import { TEXT_DOMAIN } from "../../utils";
 import { useMemo, useState } from "react";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import Typography from "@mui/material/Typography";
 import { __ } from "@wordpress/i18n";
 
 export function UploadField({ file, url, type, onChange }: {
@@ -77,6 +74,7 @@ export function UploadField({ file, url, type, onChange }: {
 
         // Upload file
         setUploading(true);
+        setError(null);
 
         const file = event.target.files ? event.target.files[0] : null;
 
@@ -112,6 +110,8 @@ export function UploadField({ file, url, type, onChange }: {
             })
             .catch((error) => {
                 setUploading(false);
+                onChange(null);
+                setError(__("The file could not be uploaded.", TEXT_DOMAIN));
                 console.error("File upload error:", error);
             });
 
@@ -119,54 +119,49 @@ export function UploadField({ file, url, type, onChange }: {
         onChange(selectedFile ? selectedFile.name : null);
     };
 
-    if (uploading) {
-        return (
-            <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                <Typography variant="body2">
-                    {__("Uploading...", TEXT_DOMAIN)}
-                </Typography>
-            </Box>
-        );
-    }
-
-    if (removing) {
-        return (
-            <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                <Typography variant="body2">
-                    {__("Removing...", TEXT_DOMAIN)}
-                </Typography>
-            </Box>
-        );
-    }
-
-    if (error) {
-        return (
-            <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                <Typography variant="body2" color="error">
-                    {error}
-                </Typography>
-            </Box>
-        );
-    }
+    const inputId = useMemo(() => `wm-upload-${Math.random().toString(36).slice(2)}`, []);
 
     return (
-        <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-            {file ? (
-                <Box>
-                    <Typography variant="body2">
-                        {filename}
-                    </Typography>
-                    <Button variant="outlined" color="primary" disabled={!file || previewing} onClick={handlePreviewFile}>{__("Preview", TEXT_DOMAIN)}</Button>
-                    <Button variant="outlined" color="secondary" onClick={handleRemoveFile}>
-                        {__("Remove", TEXT_DOMAIN)}
-                    </Button>
-                </Box>
-            ) : (
-                <Button variant="contained" component="label">
-                    {__("Upload", TEXT_DOMAIN)}
-                    <input type="file" hidden onChange={handleFileChange} />
-                </Button>
-            )}
-        </Box>
+        <div className="custom-upload">
+            <input
+                id={inputId}
+                className="custom-upload-input"
+                type="file"
+                onChange={handleFileChange}
+                disabled={uploading || removing}
+            />
+            <div className="custom-upload-actions">
+                {file && !uploading ? (
+                    <>
+                        <button
+                            type="button"
+                            className="custom-upload-link"
+                            disabled={previewing || removing}
+                            onClick={handlePreviewFile}
+                        >
+                            {__("Preview", TEXT_DOMAIN)}
+                        </button>
+                        <button
+                            type="button"
+                            className="custom-upload-button"
+                            disabled={removing}
+                            onClick={handleRemoveFile}
+                        >
+                            {removing ? __("Removing...", TEXT_DOMAIN) : __("Remove", TEXT_DOMAIN)}
+                        </button>
+                    </>
+                ) : (
+                    <label
+                        htmlFor={inputId}
+                        className="custom-upload-button"
+                        aria-disabled={uploading}
+                    >
+                        {uploading ? __("Uploading...", TEXT_DOMAIN) : __("Upload", TEXT_DOMAIN)}
+                    </label>
+                )}
+            </div>
+            {filename && !uploading && <p className="custom-upload-filename">{filename}</p>}
+            {error && <p className="field-error">{error}</p>}
+        </div>
     );
 }

@@ -1,7 +1,6 @@
-import { ThemeProvider, createTheme } from "@mui/material/styles";
-import Alert from "@mui/material/Alert";
 import { __ } from "@wordpress/i18n";
 import App from "./app/App";
+import { Alert } from "./app/ui/Alert";
 import { createRoot } from "react-dom/client";
 
 const TEXT_DOMAIN = "wolf-membership";
@@ -16,18 +15,15 @@ document
     const requestId = searchParams.get("request_id");
     const token = searchParams.get("token");
 
-    const theme = createTheme({});
     const root = createRoot(element);
 
     root.render(
-      <ThemeProvider theme={theme}>
-        {campaignId ? (
-          <App campaignId={campaignId} requestId={requestId} token={token} />
-        ) : (
-          <Alert severity="info">
-            {__("Registrations are not open at the moment.", TEXT_DOMAIN)}
-          </Alert>
-        )}
-      </ThemeProvider>,
+      campaignId ? (
+        <App campaignId={campaignId} requestId={requestId} token={token} />
+      ) : (
+        <Alert severity="info">
+          {__("Registrations are not open at the moment.", TEXT_DOMAIN)}
+        </Alert>
+      ),
     );
   });
