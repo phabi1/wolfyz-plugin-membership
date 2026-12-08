@@ -489,3 +489,31 @@ msgstr "Ai-je droit au Pass'Sport ?"
 #: src/registration-form/app/steps/ReviewStep.tsx
 msgid "deducted once checked by the club"
 msgstr "déduit après vérification par le club"
+
+#: src/registration-form/app/steps/ReviewStep.tsx
+msgid "Name"
+msgstr "Nom"
+
+#: src/registration-form/app/steps/ReviewStep.tsx
+msgid "Lesson"
+msgstr "Cours"
+
+#: src/registration-form/app/steps/ReviewStep.tsx
+msgid "Identity Photo"
+msgstr "Photo d'identité"
+
+#: src/registration-form/app/steps/ReviewStep.tsx
+msgid "Comment"
+msgstr "Commentaire"
+
+#: src/registration-form/app/steps/ParticipantsStep.tsx
+msgid "Minor Information"
+msgstr "Informations pour les mineurs"
+
+#: src/registration-form/app/steps/ParticipantsStep.tsx
+msgid "I give permission for my child to leave at the end of the class."
+msgstr "J'autorise mon enfant à partir seul à la fin du cours."
+
+#: src/registration-form/app/steps/ParticipantsStep.tsx
+msgid "I consent to being photographed during the classes."
+msgstr "J'accepte d'être photographié(e) pendant les cours."
