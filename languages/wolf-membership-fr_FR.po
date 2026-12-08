@@ -129,7 +129,7 @@ msgstr "Contact"
 
 #: src/registration-form/app/App.tsx:340
 msgid "Review"
-msgstr "Revoir"
+msgstr "Récapitulatif"
 
 #: src/registration-form/app/form/field/Address.tsx:32
 msgid "Line 1"
@@ -277,11 +277,11 @@ msgstr "Genre"
 
 #: src/registration-form/app/steps/ParticipantsStep.tsx:146
 msgid "Male"
-msgstr "Mâle"
+msgstr "Masculin"
 
 #: src/registration-form/app/steps/ParticipantsStep.tsx:147
 msgid "Female"
-msgstr "Femelle"
+msgstr "Féminin"
 
 #: src/registration-form/app/steps/ParticipantsStep.tsx:150
 msgid "Nationality"
@@ -541,3 +541,11 @@ msgstr ""
 #: src/registration-form/edit.js
 msgid "No campaign chosen"
 msgstr "Aucune campagne choisie"
+
+#: src/registration-form/app/App.tsx
+msgid "Loading..."
+msgstr "Chargement..."
+
+#: src/registration-form/app/form/field/Upload.tsx
+msgid "The file could not be uploaded."
+msgstr "Le fichier n'a pas pu être envoyé."

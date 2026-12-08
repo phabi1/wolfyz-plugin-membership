@@ -1,12 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { __ } from "@wordpress/i18n";
-import Box from "@mui/material/Box";
-import Alert from "@mui/material/Alert";
-import CircularProgress from "@mui/material/CircularProgress";
-import Step from "@mui/material/Step";
-import StepLabel from "@mui/material/StepLabel";
-import Stepper from "@mui/material/Stepper";
-import Typography from "@mui/material/Typography";
+import { Alert } from "./ui/Alert";
+import { Stepper } from "./ui/Stepper";
 import { ParticipantsStep } from "./steps/ParticipantsStep";
 import { ContactStep } from "./steps/ContactStep";
 import { ReviewStep } from "./steps/ReviewStep";
@@ -263,31 +258,20 @@ export default function App({ campaignId, requestId, token }: { campaignId: stri
     };
 
     if (loading) {
-        return (
-            <Box
-                className="wolf-membership-registration-form"
-                sx={{ p: 3, display: "flex", justifyContent: "center" }}
-            >
-                <CircularProgress />
-            </Box>
-        );
+        return <p className="wm-loading">{__("Loading...", TEXT_DOMAIN)}</p>;
     }
 
     if (success) {
         return (
-            <Box className="wolf-membership-registration-form" sx={{ p: 3 }}>
-                <Alert severity="success">
-                    <Typography variant="h6">
-                        {__("Registration Successful!", TEXT_DOMAIN)}
-                    </Typography>
-                    <Typography>
-                        {__(
-                            "Thank you for your registration. We will contact you shortly.",
-                            TEXT_DOMAIN,
-                        )}
-                    </Typography>
-                </Alert>
-            </Box>
+            <Alert severity="success">
+                <strong>{__("Registration Successful!", TEXT_DOMAIN)}</strong>
+                <p>
+                    {__(
+                        "Thank you for your registration. We will contact you shortly.",
+                        TEXT_DOMAIN,
+                    )}
+                </p>
+            </Alert>
         );
     }
 
@@ -297,78 +281,72 @@ export default function App({ campaignId, requestId, token }: { campaignId: stri
         __("Review", TEXT_DOMAIN),
     ];
 
+    const goToStep = (index: number) => {
+        setError("");
+        setStep(index);
+    };
+
     return (
-        <Box
-            className="wolf-membership-registration-form"
-            sx={{ maxWidth: 840, mx: "auto", p: 2 }}
-        >
-            <Stepper activeStep={step} alternativeLabel sx={{ mb: 3 }}>
-                {steps.map((label) => (
-                    <Step key={label}>
-                        <StepLabel>{label}</StepLabel>
-                    </Step>
-                ))}
-            </Stepper>
+        <>
+            <Stepper steps={steps} active={step} onSelect={goToStep} />
 
-            {error && (
-                <Alert severity="error" sx={{ mb: 2 }}>
-                    {error}
-                </Alert>
-            )}
+            {error && <Alert severity="error">{error}</Alert>}
 
-            {step === 0 && (
-                <ParticipantsStep
-                    campaignId={campaignId}
-                    participants={participants}
-                    lessons={lessons}
-                    selectedParticipantIndex={selectedParticipantIndex}
-                    onChangeParticipant={updateParticipant}
-                    onAddParticipant={addParticipant}
-                    onRemoveParticipant={removeParticipant}
-                    onSelectParticipant={setSelectedParticipantIndex}
-                    onNext={handleNext}
-                    canNext={canGoToContact}
-                />
-            )}
+            <div className="stepper-content">
+                {step === 0 && (
+                    <ParticipantsStep
+                        campaignId={campaignId}
+                        participants={participants}
+                        lessons={lessons}
+                        selectedParticipantIndex={selectedParticipantIndex}
+                        onChangeParticipant={updateParticipant}
+                        onAddParticipant={addParticipant}
+                        onRemoveParticipant={removeParticipant}
+                        onSelectParticipant={setSelectedParticipantIndex}
+                        onNext={handleNext}
+                        canNext={canGoToContact}
+                    />
+                )}
 
-            {step === 1 && (
-                <ContactStep
-                    contact={contact}
-                    onChangeContact={(field: string, value: any) =>
-                        setContact((current) => ({ ...current, [field]: value }))
-                    }
-                    onBack={() => setStep(0)}
-                    onNext={() => {
-                        if (!canGoToReviews) {
-                            setError(
-                                __(
-                                    "Please complete the contact information and the information for each participant.",
-                                    TEXT_DOMAIN,
-                                ),
-                            );
-                            return;
+                {step === 1 && (
+                    <ContactStep
+                        contact={contact}
+                        onChangeContact={(field: string, value: any) =>
+                            setContact((current) => ({ ...current, [field]: value }))
                         }
+                        onBack={() => goToStep(0)}
+                        onNext={() => {
+                            if (!canGoToReviews) {
+                                setError(
+                                    __(
+                                        "Please complete the contact information and the information for each participant.",
+                                        TEXT_DOMAIN,
+                                    ),
+                                );
+                                return;
+                            }
 
-                        setError("");
-                        if (participants.every((participant) => !!participant.lesson_id)) {
-                            setStep(2);
-                        }
-                    }}
-                    canNext={canGoToReviews}
-                />
-            )}
+                            setError("");
+                            if (participants.every((participant) => !!participant.lesson_id)) {
+                                setStep(2);
+                            }
+                        }}
+                        canNext={canGoToReviews}
+                    />
+                )}
 
-            {step === 2 && (
-                <ReviewStep
-                    contact={contact}
-                    participants={participants}
-                    lessons={lessons}
-                    totalToPay={totalToPay}
-                    onBack={() => setStep(1)}
-                    onSubmit={handleSubmit}
-                    submitting={submitting}
-                />
-            )}
-        </Box>
+                {step === 2 && (
+                    <ReviewStep
+                        contact={contact}
+                        participants={participants}
+                        lessons={lessons}
+                        totalToPay={totalToPay}
+                        onBack={() => goToStep(1)}
+                        onSubmit={handleSubmit}
+                        submitting={submitting}
+                    />
+                )}
+            </div>
+        </>
     );
 }
