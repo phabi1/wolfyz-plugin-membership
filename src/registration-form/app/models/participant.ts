@@ -20,6 +20,8 @@ export type Participant = {
     tutor2: Tutor;
     agree_photo: boolean;
     agree_exit: boolean;
+    /** Pass'Sport code: deducted from the price once the club has checked it. */
+    pass_sport_code: string;
 };
 
 export function emptyParticipant(): Participant {
@@ -42,5 +44,6 @@ export function emptyParticipant(): Participant {
         comment: "",
         agree_photo: false,
         agree_exit: false,
+        pass_sport_code: "",
     };
 }   

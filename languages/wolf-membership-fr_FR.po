@@ -464,3 +464,28 @@ msgstr "Phabi1"
 #. Author URI of the plugin/theme
 msgid "http://www.rollerlesloups.fr/"
 msgstr "http://www.rollerlesloups.fr/"
+
+#: src/registration-form/app/steps/ParticipantsStep.tsx
+#: src/registration-form/app/steps/ReviewStep.tsx
+msgid "Pass'Sport"
+msgstr "Pass'Sport"
+
+#: src/registration-form/app/steps/ParticipantsStep.tsx
+msgid "Pass'Sport code (optional)"
+msgstr "Code Pass'Sport (facultatif)"
+
+#: src/registration-form/app/steps/ParticipantsStep.tsx
+msgid ""
+"If this person is entitled to the Pass'Sport, enter their code: its amount "
+"will be deducted from the price once checked by the club."
+msgstr ""
+"Si cette personne a droit au Pass'Sport, indiquez son code : son montant "
+"sera déduit du prix après vérification par le club."
+
+#: src/registration-form/app/steps/ParticipantsStep.tsx
+msgid "Am I entitled to the Pass'Sport?"
+msgstr "Ai-je droit au Pass'Sport ?"
+
+#: src/registration-form/app/steps/ReviewStep.tsx
+msgid "deducted once checked by the club"
+msgstr "déduit après vérification par le club"
